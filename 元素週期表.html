@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國二理化｜元素、原子結構與週期表 互動卡片教材</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #4f46e5;
+      --primary-soft: #eef2ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --error: #b91c1c;
+      --error-bg: #fee2e2;
+      --error-border: #fca5a5;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      padding: 24px 16px 72px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      margin-bottom: 14px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--primary-soft);
+      border-color: #a5b4fc;
+      color: var(--primary);
+    }
+
+    header {
+      background: linear-gradient(135deg, #3730a3, #4f46e5 55%, #0d9488);
+      color: #fff;
+      padding: 24px 26px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.96rem;
+    }
+
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      flex: 1 1 220px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      border-color: #a5b4fc;
+      background: var(--primary-soft);
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .mode-btn.teal.active {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .filter-group, .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+
+    button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.active.teal-filter {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .stats {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .k-num {
+      font-weight: 700;
+      color: var(--teal);
+      font-size: 1rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .badge.teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .question {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+
+    .summary-hint {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-btn:hover {
+      background: var(--primary-soft);
+      border-color: #a5b4fc;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .reveal-btn {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #c7d2fe;
+      font-weight: 600;
+    }
+
+    .reveal-btn:hover {
+      background: #e0e7ff;
+    }
+
+    .reveal-btn.teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: #99f6e4;
+    }
+
+    .reveal-btn.teal:hover {
+      background: #ccfbf1;
+    }
+
+    .feedback {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .feedback.ok { color: var(--success); }
+    .feedback.no { color: var(--error); }
+
+    .drawer {
+      display: none;
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      font-size: 0.94rem;
+    }
+
+    .drawer.teal {
+      border-left-color: var(--teal);
+      background: #f9fefd;
+    }
+
+    .drawer.open {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .drawer .ans-line {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .drawer ul {
+      margin: 8px 0 14px;
+      padding-left: 20px;
+    }
+
+    .drawer li {
+      margin-bottom: 6px;
+    }
+
+    .callout {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .chart-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    .chart-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a class="back-link" href="./index.html">← 回到學習單元目錄</a>
+    </nav>
+
+    <header>
+      <h1>國二理化｜元素、原子結構與週期表</h1>
+      <p>點開「知識點卡片」用圖表搞懂元素、質子中子電子與週期表，再到「互動練習題」挑戰 15 題隨堂測驗！</p>
+    </header>
+
+    <div class="mode-switch">
+      <button class="mode-btn teal active" id="tabKnowledge">📚 知識點卡片（6 張）</button>
+      <button class="mode-btn" id="tabQuiz">✏️ 互動練習題（15 題）</button>
+    </div>
+
+    <!-- 知識點專區 -->
+    <section id="knowledgeSection">
+      <div class="toolbar">
+        <div class="filter-group" id="kFilters">
+          <button class="active teal-filter" data-kfilter="all">全部知識點（6）</button>
+          <button data-kfilter="element">元素與化合物</button>
+          <button data-kfilter="atom">原子結構與質量數</button>
+          <button data-kfilter="table">週期表與化學式</button>
+        </div>
+        <div class="action-group">
+          <button id="toggleAllKnowledgeBtn">全部展開圖文</button>
+          <button id="collapseAllKnowledgeBtn">全部收合</button>
+        </div>
+      </div>
+      <div class="card-list" id="knowledgeList"></div>
+    </section>
+
+    <!-- 練習題專區 -->
+    <section id="quizSection" class="hidden">
+      <div class="toolbar">
+        <div class="filter-group" id="qFilters">
+          <button class="active" data-qfilter="all">全部（15）</button>
+          <button data-qfilter="element">元素與化合物（4）</button>
+          <button data-qfilter="atom">原子結構（6）</button>
+          <button data-qfilter="table">週期表與化學式（5）</button>
+        </div>
+        <div class="action-group">
+          <span class="stats" id="statsText">已作答：0 / 15｜答對：0</span>
+          <button id="toggleAllQuizBtn">全部展開詳解</button>
+          <button id="resetQuizBtn">重新作答</button>
+        </div>
+      </div>
+      <div class="card-list" id="quizList"></div>
+    </section>
+  </div>
+
+  <script>
+    const knowledgeCards = [
+      {
+        id: "K1",
+        category: "element",
+        tag: "純物質分類",
+        title: "元素、化合物與混合物差在哪？",
+        hint: "「元素」是不能再拆解的單一種積木；「化合物」是兩種以上積木綁在一起的新物質。",
+        points: [
+          "<strong>純物質</strong>：組成固定、有固定的熔點與沸點，分為「元素」與「化合物」。",
+          "<strong>元素（Element）</strong>：<strong>只有一種原子</strong>組成，無法再用一般化學方法分解（例：氧氣 O₂、鐵 Fe、黃金 Au、碳 C）。",
+          "<strong>化合物（Compound）</strong>：由<strong>兩種或兩種以上元素依固定比例化合</strong>而成，可用化學方法（如電解、加熱）分解（例：水 H₂O、二氧化碳 CO₂、食鹽 NaCl）。",
+          "<strong>混合物（Mixture）</strong>：兩種以上純物質「物理混合」在一起，比例不固定、各自保留原本性質（例：空氣、食鹽水、合金）。"
+        ],
+        callout: "考試陷阱：氧氣（O₂）雖然有兩個氧原子，但「只有一種元素」，所以是元素，不是化合物！",
+        chartTitle: "物質分類樹狀圖（元素 vs. 化合物 vs. 混合物）",
+        svg: `
+          <svg viewBox="0 0 760 195" xmlns="http://www.w3.org/2000/svg">
+            <rect x="315" y="16" width="130" height="36" rx="8" fill="#4f46e5"/>
+            <text x="364" y="39" font-size="13" font-weight="bold" fill="#fff">物質</text>
+            <line x1="380" y1="52" x2="220" y2="82" stroke="#64748b" stroke-width="2"/>
+            <line x1="380" y1="52" x2="560" y2="82" stroke="#64748b" stroke-width="2"/>
+
+            <rect x="150" y="82" width="140" height="34" rx="8" fill="#0f766e"/>
+            <text x="172" y="104" font-size="12" font-weight="bold" fill="#fff">純物質（組成固定）</text>
+
+            <rect x="490" y="82" width="140" height="34" rx="8" fill="#64748b"/>
+            <text x="512" y="104" font-size="12" font-weight="bold" fill="#fff">混合物（比例不定）</text>
+            <text x="488" y="136" font-size="11" fill="#475569">例：空氣、海水、食鹽水、鋼</text>
+
+            <line x1="220" y1="116" x2="120" y2="146" stroke="#0f766e" stroke-width="2"/>
+            <line x1="220" y1="116" x2="320" y2="146" stroke="#0f766e" stroke-width="2"/>
+
+            <rect x="40" y="146" width="160" height="36" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+            <text x="54" y="168" font-size="11" font-weight="bold" fill="#1d4ed8">元素：單一種原子 (O₂, Fe)</text>
+
+            <rect x="235" y="146" width="175" height="36" rx="8" fill="#f0fdfa" stroke="#0f766e"/>
+            <text x="247" y="168" font-size="11" font-weight="bold" fill="#0f766e">化合物：多種元素化合 (H₂O)</text>
+          </svg>
+        `
+      },
+      {
+        id: "K2",
+        category: "element",
+        tag: "金屬與非金屬",
+        title: "金屬元素與非金屬元素的性質與特例",
+        hint: "金屬大多亮晶晶、會導電、常溫固態；但「汞」是液態，「石墨」會導電！",
+        points: [
+          "<strong>金屬元素</strong>：常溫多為<strong>固態</strong>（唯一例外：<strong>汞 Hg 是液態</strong>）、有金屬光澤、<strong>具延性與展性</strong>、<strong>導電與導熱性佳</strong>（導電最佳：銀 Ag ＞ 銅 Cu ＞ 金 Au）。",
+          "<strong>非金屬元素</strong>：常溫有三態（唯一液態：<strong>溴 Br</strong>）、無金屬光澤、質地較脆、大多<strong>不導電也不易導熱</strong>。",
+          "<strong>必考例外</strong>：<strong>碳（C）的「石墨」</strong>是非金屬，卻<strong>可以導電</strong>（用於乾電池碳棒、電極）。",
+          "<strong>地殼中元素含量</strong>：氧（O）＞ 矽（Si）＞ 鋁（Al）＞ 鐵（Fe）。"
+        ],
+        callout: "口訣：常溫唯二液態元素——金屬「汞（水銀）」、非金屬「溴（紅棕色）」！",
+        chartTitle: "金屬 vs. 非金屬常見特性快速對照",
+        svg: `
+          <svg viewBox="0 0 760 175" xmlns="http://www.w3.org/2000/svg">
+            <rect x="35" y="20" width="330" height="135" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="55" y="48" font-size="14" font-weight="bold" fill="#1d4ed8">金屬元素（Metal）</text>
+            <text x="55" y="76" font-size="12" fill="#1e293b">• 常溫多為固態（例外：汞 Hg 液態）</text>
+            <text x="55" y="100" font-size="12" fill="#1e293b">• 具金屬光澤、延展性佳</text>
+            <text x="55" y="124" font-size="12" fill="#1e293b">• 導電導熱佳（銀 ＞ 銅 ＞ 金）</text>
+            <text x="55" y="144" font-size="11" fill="#475569">例：Fe, Cu, Al, Au, Ag, Na</text>
+
+            <rect x="395" y="20" width="330" height="135" rx="12" fill="#f0fdfa" stroke="#5eead4"/>
+            <text x="415" y="48" font-size="14" font-weight="bold" fill="#0f766e">非金屬元素（Nonmetal）</text>
+            <text x="415" y="76" font-size="12" fill="#1e293b">• 常溫有三態（唯一液態：溴 Br）</text>
+            <text x="415" y="100" font-size="12" fill="#1e293b">• 多無光澤、固態質脆易碎</text>
+            <text x="415" y="124" font-size="12" fill="#1e293b">• 多不導電（例外：石墨 C 可導電）</text>
+            <text x="415" y="144" font-size="11" fill="#475569">例：O, H, N, C, S, Cl, He</text>
+          </svg>
+        `
+      },
+      {
+        id: "K3",
+        category: "atom",
+        tag: "原子結構",
+        title: "原子裡面有什麼？質子、中子與電子",
+        hint: "原子中心是重重的「原子核」（質子＋中子），外圍是輕輕繞圈跑的「電子」！",
+        points: [
+          "<strong>原子核（Atomic Nucleus）</strong>：位於原子中央，體積極小但<strong>集中了原子幾乎所有的質量</strong>，裡面有<strong>質子（p⁺，帶正電）</strong>與<strong>中子（n⁰，不帶電）</strong>。",
+          "<strong>電子（e⁻，帶負電）</strong>：位於原子核外圍的廣大空間中高速運動，<strong>質量極小（約為質子的 1/1836，通常忽略不計）</strong>。",
+          "<strong>電中性原子</strong>：一般原子不帶電，代表<strong>質子數 ＝ 電子數</strong>。",
+          "<strong>帶電離子</strong>：原子「失去電子」會帶正電（陽離子）；「得到電子」會帶負電（陰離子）。<strong>注意：化學反應只移動電子，不會改變原子核裡的質子！</strong>"
+        ],
+        callout: "記憶重點：誰決定這是哪一種元素？答案是「質子數」！質子數變了，元素就變了。",
+        chartTitle: "原子結構示意圖（以氦原子 He 為例：2 質子、2 中子、2 電子）",
+        svg: `
+          <svg viewBox="0 0 760 195" xmlns="http://www.w3.org/2000/svg">
+            <!-- 電子軌域 -->
+            <ellipse cx="220" cy="98" rx="120" ry="62" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <!-- 原子核 -->
+            <circle cx="220" cy="98" r="26" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+            <circle cx="212" cy="92" r="9" fill="#ef4444"/><text x="207" y="96" font-size="11" fill="#fff" font-weight="bold">+</text>
+            <circle cx="228" cy="104" r="9" fill="#ef4444"/><text x="223" y="108" font-size="11" fill="#fff" font-weight="bold">+</text>
+            <circle cx="228" cy="89" r="9" fill="#94a3b8"/>
+            <circle cx="212" cy="107" r="9" fill="#94a3b8"/>
+
+            <!-- 電子 -->
+            <circle cx="100" cy="98" r="8" fill="#2563eb"/><text x="97" y="102" font-size="12" fill="#fff" font-weight="bold">-</text>
+            <circle cx="340" cy="98" r="8" fill="#2563eb"/><text x="337" y="102" font-size="12" fill="#fff" font-weight="bold">-</text>
+
+            <!-- 右側圖說 -->
+            <rect x="410" y="25" width="320" height="145" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+            <circle cx="435" cy="56" r="8" fill="#ef4444"/>
+            <text x="452" y="61" font-size="12" fill="#1e293b"><strong>質子（p⁺）</strong>：帶正電，在原子核內</text>
+            <circle cx="435" cy="92" r="8" fill="#94a3b8"/>
+            <text x="452" y="97" font-size="12" fill="#1e293b"><strong>中子（n⁰）</strong>：不帶電，在原子核內</text>
+            <circle cx="435" cy="128" r="8" fill="#2563eb"/>
+            <text x="452" y="133" font-size="12" fill="#1e293b"><strong>電子（e⁻）</strong>：帶負電，核外繞行（質量極小）</text>
+            <text x="427" y="158" font-size="11" font-weight="bold" fill="#0f766e">原子體積由「電子運動範圍」決定，質量集中於「原子核」</text>
+          </svg>
+        `
+      },
+      {
+        id: "K4",
+        category: "atom",
+        tag: "原子序與質量數",
+        title: "原子序、質量數與「同位素」",
+        hint: "左下寫原子序（＝質子數），左上寫質量數（＝質子數＋中子數）。",
+        points: [
+          "<strong>原子序（Z）</strong>：<strong>等於原子核內的「質子數」</strong>。電中性原子中，原子序 ＝ 質子數 ＝ 電子數。",
+          "<strong>質量數（A）</strong>：<strong>等於「質子數 ＋ 中子數」</strong>（因為電子太輕可以忽略）。",
+          "<strong>中子數算法</strong>：中子數 ＝ 質量數 − 原子序（A − Z）。",
+          "<strong>同位素（Isotope）</strong>：<strong>質子數相同（同一元素）、但中子數不同（質量數不同）</strong>的原子，例如碳-12（6質子6中子）與碳-14（6質子8中子）。"
+        ],
+        callout: "速算範例：碳原子（¹²₆C）有 6 個質子、6 個電子、12 − 6 = 6 個中子！",
+        chartTitle: "元素符號數字標示位置（以碳-12 為例）",
+        svg: `
+          <svg viewBox="0 0 760 175" xmlns="http://www.w3.org/2000/svg">
+            <text x="200" y="75" font-size="28" font-weight="bold" fill="#dc2626">12</text>
+            <text x="216" y="118" font-size="28" font-weight="bold" fill="#2563eb">6</text>
+            <text x="242" y="108" font-size="68" font-weight="bold" fill="#1e293b">C</text>
+
+            <line x1="190" y1="64" x2="120" y2="42" stroke="#dc2626" stroke-width="2"/>
+            <text x="22" y="38" font-size="13" font-weight="bold" fill="#dc2626">質量數 ＝ 質子 ＋ 中子</text>
+
+            <line x1="208" y1="112" x2="125" y2="132" stroke="#2563eb" stroke-width="2"/>
+            <text x="22" y="138" font-size="13" font-weight="bold" fill="#2563eb">原子序 ＝ 質子數（＝電子數）</text>
+
+            <rect x="345" y="40" width="380" height="96" rx="12" fill="#eef2ff" stroke="#c7d2fe"/>
+            <text x="368" y="68" font-size="13" font-weight="bold" fill="#3730a3">如何求這顆碳原子的粒子數量？</text>
+            <text x="368" y="94" font-size="12" fill="#1e293b">• 質子數 ＝ 6  • 電子數（電中性）＝ 6</text>
+            <text x="368" y="118" font-size="12" fill="#1e293b">• 中子數 ＝ 質量數 − 原子序 ＝ 12 − 6 ＝ 6</text>
+          </svg>
+        `
+      },
+      {
+        id: "K5",
+        category: "table",
+        tag: "元素週期表",
+        title: "元素週期表怎麼看？週期、族與常見四大家族",
+        hint: "橫列叫「週期」（7 列），直行叫「族」（18 行）；「同一族」的元素化學性質很相似！",
+        points: [
+          "<strong>排列規則</strong>：現代週期表（門得列夫奠基、莫色勒修正）依<strong>「原子序（質子數）」由小到大</strong>排列。",
+          "<strong>週期（橫列）與族（直行）</strong>：橫的叫<strong>週期</strong>（共 7 個週期）；直的叫<strong>族</strong>（共 18 族），<strong>同族元素的化學性質相似</strong>。",
+          "<strong>必背四大家族</strong>：<br/>• <strong>第 1 族（鹼金屬）</strong>：Li、Na、K。質軟易氧化（存於礦物油中），遇水劇烈反應產生<strong>氫氣 H₂</strong> 且水溶液呈<strong>鹼性</strong>。<br/>• <strong>第 2 族（鹼土金屬）</strong>：Mg、Ca。常以化合物存在地殼，如碳酸鈣（大理石）。<br/>• <strong>第 17 族（鹵素）</strong>：F、Cl、Br、I。有毒、反應性強，常溫顏色深淺不同。<br/>• <strong>第 18 族（惰性氣體／鈍氣）</strong>：He、Ne、Ar。化學性質<strong>極穩定</strong>，多以單原子存在。"
+        ],
+        callout: "常考題：為什麼「鈉（Na）」跟「鉀（K）」的化學性質很相似？因為它們在週期表的「同一族（第 1 族）」！",
+        chartTitle: "元素週期表重點區域示意圖（左金屬、右非金屬）",
+        svg: `
+          <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg">
+            <!-- 鹼金屬 -->
+            <rect x="45" y="45" width="75" height="120" rx="6" fill="#fee2e2" stroke="#ef4444"/>
+            <text x="56" y="34" font-size="11" font-weight="bold" fill="#b91c1c">第 1 族</text>
+            <text x="54" y="95" font-size="12" font-weight="bold" fill="#b91c1c">鹼金屬</text>
+            <text x="52" y="116" font-size="10" fill="#7f1d1d">Li, Na, K</text>
+
+            <!-- 鹼土金屬 -->
+            <rect x="128" y="65" width="75" height="100" rx="6" fill="#ffedd5" stroke="#f97316"/>
+            <text x="139" y="54" font-size="11" font-weight="bold" fill="#c2410c">第 2 族</text>
+            <text x="134" y="105" font-size="11" font-weight="bold" fill="#c2410c">鹼土金屬</text>
+            <text x="142" y="124" font-size="10" fill="#7c2d12">Mg, Ca</text>
+
+            <!-- 過渡元素 -->
+            <rect x="211" y="92" width="230" height="73" rx="6" fill="#e0e7ff" stroke="#6366f1"/>
+            <text x="275" y="125" font-size="12" font-weight="bold" fill="#3730a3">過渡元素（金屬）</text>
+            <text x="282" y="146" font-size="10" fill="#312e81">Fe, Cu, Ag, Au, Zn</text>
+
+            <!-- 鹵素 -->
+            <rect x="550" y="65" width="75" height="100" rx="6" fill="#fef9c3" stroke="#eab308"/>
+            <text x="556" y="54" font-size="11" font-weight="bold" fill="#a16207">第 17 族</text>
+            <text x="568" y="105" font-size="12" font-weight="bold" fill="#a16207">鹵素</text>
+            <text x="556" y="124" font-size="10" fill="#713f12">F, Cl, Br, I</text>
+
+            <!-- 惰性氣體 -->
+            <rect x="633" y="45" width="80" height="120" rx="6" fill="#dcfce7" stroke="#22c55e"/>
+            <text x="642" y="34" font-size="11" font-weight="bold" fill="#15803d">第 18 族</text>
+            <text x="642" y="95" font-size="12" font-weight="bold" fill="#15803d">惰性氣體</text>
+            <text x="642" y="116" font-size="10" fill="#14532d">He, Ne, Ar</text>
+
+            <text x="452" y="88" font-size="11" font-weight="bold" fill="#0f766e">類金屬</text>
+            <text x="455" y="106" font-size="10" fill="#0f766e">(B, Si...)</text>
+          </svg>
+        `
+      },
+      {
+        id: "K6",
+        category: "table",
+        tag: "化學式寫法",
+        title: "分子與常見化合物的化學式怎麼寫？",
+        hint: "右下角數字代表「原子個數」，前面係數代表「分子個數」；金屬放前面，非金屬放後面！",
+        points: [
+          "<strong>化學式表示意義</strong>：例如 <strong>2H₂O</strong> 表示「<strong>2 個</strong>水分子」，每個水分子含有 2 個氫原子和 1 個氧原子（共 4 個 H、2 個 O）。",
+          "<strong>書寫規則</strong>：<br/>• 金屬＋非金屬：<strong>金屬寫前、非金屬寫後</strong>，讀法倒過來（例：NaCl 讀作氯化鈉、MgO 讀作氧化鎂）。<br/>• 常見氧化物與分子：氧寫在後面（例：CO₂ 二氧化碳、H₂O 水）。",
+          "<strong>必背常見化學式</strong>：水 H₂O、二氧化碳 CO₂、氨氣 NH₃、甲烷 CH₄、葡萄糖 C₆H₁₂O₆、食鹽 NaCl、雙氧水 H₂O₂。"
+        ],
+        callout: "區分練習：「2O」代表 2 個獨立的氧原子；「O₂」代表 1 個氧分子（內含 2 個氧原子）。",
+        chartTitle: "化學式係數與下標數字拆解圖（以 3CO₂ 為例）",
+        svg: `
+          <svg viewBox="0 0 760 165" xmlns="http://www.w3.org/2000/svg">
+            <text x="295" y="96" font-size="60" font-weight="bold" fill="#dc2626">3</text>
+            <text x="338" y="96" font-size="60" font-weight="bold" fill="#1e293b">C</text>
+            <text x="382" y="96" font-size="60" font-weight="bold" fill="#1e293b">O</text>
+            <text x="430" y="110" font-size="34" font-weight="bold" fill="#2563eb">2</text>
+
+            <line x1="290" y1="68" x2="180" y2="48" stroke="#dc2626" stroke-width="2"/>
+            <text x="42" y="46" font-size="13" font-weight="bold" fill="#dc2626">係數：代表「3 個」二氧化碳分子</text>
+
+            <line x1="458" y1="102" x2="545" y2="112" stroke="#2563eb" stroke-width="2"/>
+            <text x="552" y="116" font-size="13" font-weight="bold" fill="#2563eb">下標：每個分子含「2 個」氧原子</text>
+
+            <text x="215" y="146" font-size="12" font-weight="bold" fill="#0f766e">總原子數計算：共含 3 × 1 ＝ 3 個碳原子，以及 3 × 2 ＝ 6 個氧原子</text>
+          </svg>
+        `
+      }
+    ];
+
+    const questions = [
+      {
+        id: 1,
+        category: "element",
+        tag: "純物質與混合物",
+        q: "下列選項中的四種物質，哪一個屬於「元素」？",
+        options: [
+          "(A) 水（H₂O）",
+          "(B) 二氧化碳（CO₂）",
+          "(C) 氧氣（O₂）",
+          "(D) 空氣"
+        ],
+        answer: "C",
+        explanation: "氧氣（O₂）只由氧一種原子組成，屬於「元素」。水和二氧化碳是由兩種元素化合而成的「化合物」；空氣是多種氣體混合而成的「混合物」。"
+      },
+      {
+        id: 2,
+        category: "element",
+        tag: "化合物定義",
+        q: "關於「化合物」與「混合物」的比較，下列敘述何者正確？",
+        options: [
+          "(A) 化合物沒有固定的組成比例與熔點",
+          "(B) 化合物可以用簡單的過濾或蒸發分離出元素",
+          "(C) 化合物的性質與原本組成它的元素性質不同",
+          "(D) 食鹽水屬於化合物"
+        ],
+        answer: "C",
+        explanation: "化合物經化學反應形成，具有全新性質（例如鈉與氯有毒，但氯化鈉是食鹽），且組成比例固定（A 錯、C 對）。必須用化學方法才能分解（B 錯）；食鹽水是混合物（D 錯）。"
+      },
+      {
+        id: 3,
+        category: "element",
+        tag: "液態元素特例",
+        q: "在常溫常壓下，唯一呈「液態」的金屬元素與唯一呈「液態」的非金屬元素分別為何？",
+        options: [
+          "(A) 鐵、碳",
+          "(B) 汞、溴",
+          "(C) 銀、碘",
+          "(D) 鋁、氯"
+        ],
+        answer: "B",
+        explanation: "常溫常壓下，汞（Hg，水銀）是唯一的液態金屬；溴（Br，紅棕色）是唯一的液態非金屬。"
+      },
+      {
+        id: 4,
+        category: "element",
+        tag: "非金屬導電特例",
+        q: "下列哪一種非金屬物質具有「可以導電」的特性，常被用來製作乾電池的電極？",
+        options: [
+          "(A) 硫磺",
+          "(B) 紅磷",
+          "(C) 石墨（碳）",
+          "(D) 鑽石（碳）"
+        ],
+        answer: "C",
+        explanation: "碳形成的「石墨」結構特殊，是非金屬中少數可以導電的物質，常用來做碳棒與電極；鑽石雖然也是碳組成，但不導電。"
+      },
+      {
+        id: 5,
+        category: "atom",
+        tag: "原子結構組成",
+        q: "關於原子內部的質子、中子與電子，下列敘述何者正確？",
+        options: [
+          "(A) 質子帶負電，位於原子核內",
+          "(B) 電子帶正電，在原子核外運動",
+          "(C) 中子不帶電，與質子一起位於原子核內",
+          "(D) 原子幾乎所有的質量都集中在電子身上"
+        ],
+        answer: "C",
+        explanation: "質子帶正電、中子不帶電，兩者都在原子核內，集中了原子幾乎所有的質量；電子帶負電且質量極小，在核外運動。"
+      },
+      {
+        id: 6,
+        category: "atom",
+        tag: "電中性與離子",
+        q: "一個電中性的原子若「失去 2 個電子」形成離子，則關於此離子的敘述何者正確？",
+        options: [
+          "(A) 帶 2 個單位的正電（+2），且質子數不變",
+          "(B) 帶 2 個單位的負電（−2），且質子數減少 2 個",
+          "(C) 變成另一種全新的元素",
+          "(D) 質量數減少 2"
+        ],
+        answer: "A",
+        explanation: "原子失去負電的電子後，正電（質子）比負電多 2 個，故帶 +2 電；過程中原子核內的質子數與中子數都沒變，所以元素種類與質量數不變。"
+      },
+      {
+        id: 7,
+        category: "atom",
+        tag: "質量數與中子計算",
+        q: "已知某鈉原子的符號記為 ²³₁₁Na，則此電中性鈉原子中的「質子數、中子數、電子數」分別為多少？",
+        options: [
+          "(A) 11、23、11",
+          "(B) 11、12、11",
+          "(C) 12、11、12",
+          "(D) 23、11、23"
+        ],
+        answer: "B",
+        explanation: "原子序（左下）＝ 質子數 ＝ 電子數（電中性）＝ 11；中子數 ＝ 質量數 − 原子序 ＝ 23 − 11 ＝ 12。"
+      },
+      {
+        id: 8,
+        category: "atom",
+        tag: "決定元素種類",
+        q: "判斷兩個未知原子是否屬於「同一種元素」，最可靠的依據是比較哪一個數值是否相同？",
+        options: [
+          "(A) 中子數",
+          "(B) 質量數",
+          "(C) 質子數（原子序）",
+          "(D) 體積大小"
+        ],
+        answer: "C",
+        explanation: "原子核內的「質子數（原子序）」唯一決定元素的種類；即使中子數不同（同位素），只要質子數相同就是同一種元素。"
+      },
+      {
+        id: 9,
+        category: "atom",
+        tag: "同位素觀念",
+        q: "關於碳-12（¹²₆C）與碳-14（¹⁴₆C）這兩種原子的比較，下列何者正確？",
+        options: [
+          "(A) 兩者的質子數不同，屬於不同元素",
+          "(B) 兩者的中子數相同",
+          "(C) 兩者屬於同位素，質子數相同但中子數不同",
+          "(D) 兩者的質量數完全相同"
+        ],
+        answer: "C",
+        explanation: "碳-12 與碳-14 的質子數都是 6（同屬碳元素），但中子數分別為 6 與 8，這種關係稱為「同位素」。"
+      },
+      {
+        id: 10,
+        category: "atom",
+        tag: "原子模型大小",
+        q: "若把一顆原子比喻成一座標準棒球場，原子核大約只是投手丘上的一顆彈珠。這說明原子的哪一項特性？",
+        options: [
+          "(A) 原子核佔據了原子絕大部分的體積",
+          "(B) 原子內部絕大部分是空曠的空間，由電子運動範圍決定體積",
+          "(C) 電子緊緊貼在原子核表面靜止不動",
+          "(D) 原子的質量平均分散在整個球場裡"
+        ],
+        answer: "B",
+        explanation: "原子核體積極小卻集中了幾乎全部質量；原子大部分體積是空曠空間，由核外高速運動的電子決定原子大小。"
+      },
+      {
+        id: 11,
+        category: "table",
+        tag: "週期表排列規則",
+        q: "現代的元素週期表是依照各元素的什麼性質「由小到大」排列而成的？",
+        options: [
+          "(A) 元素英文名字母順序",
+          "(B) 原子序（質子數）",
+          "(C) 地殼中的含量百分比",
+          "(D) 密度大小"
+        ],
+        answer: "B",
+        explanation: "現代週期表由莫色勒確立，是依照元素的「原子序（也就是質子數）」由小到大排列。"
+      },
+      {
+        id: 12,
+        category: "table",
+        tag: "同族元素性質相似",
+        q: "在元素週期表中，鈉（Na）與鉀（K）的化學性質非常相似，都能與水劇烈反應產生氫氣，主要是因為它們位於週期表的什麼位置？",
+        options: [
+          "(A) 同一週期（橫列）",
+          "(B) 同一族（直行）",
+          "(C) 原子量剛好相同",
+          "(D) 都屬於第 18 族惰性氣體"
+        ],
+        answer: "B",
+        explanation: "週期表中「同一族（直行）」的元素具有相似的化學性質；鈉和鉀都在第 1 族（鹼金屬）。"
+      },
+      {
+        id: 13,
+        category: "table",
+        tag: "鹼金屬特性",
+        q: "實驗室中的金屬鈉（Na）與鉀（K）通常要浸泡在「礦物油（煤油）」中保存，主要原因為何？",
+        options: [
+          "(A) 礦物油可以讓鈉和鉀溶解變成液體",
+          "(B) 鹼金屬極易與空氣中的氧氣及水氣反應，油可隔絕空氣",
+          "(C) 鈉和鉀會吸收礦物油而變得更堅硬",
+          "(D) 為了防止鈉和鉀揮發到空氣中"
+        ],
+        answer: "B",
+        explanation: "第 1 族鹼金屬（如 Na、K）活性非常大，在空氣中極易氧化，遇水會劇烈反應起火並產生氫氣，因此必須保存在礦物油中隔絕空氣與水氣。"
+      },
+      {
+        id: 14,
+        category: "table",
+        tag: "惰性氣體特性",
+        q: "氦（He）、氖（Ne）、氬（Ar）位於週期表最右側第 18 族，常被用來填充氣球或燈泡保護燈絲，是因為它們具有什麼特性？",
+        options: [
+          "(A) 化學性質極為穩定，不易與其他物質發生反應",
+          "(B) 遇到水會劇烈燃燒",
+          "(C) 屬於金屬元素，導電性極佳",
+          "(D) 容易與空氣中的氧氣結合"
+        ],
+        answer: "A",
+        explanation: "第 18 族稱為「惰性氣體（鈍氣）」，原子結構穩定，在常溫下幾乎不與其他物質反應。"
+      },
+      {
+        id: 15,
+        category: "table",
+        tag: "化學式原子數計算",
+        q: "化學式「2H₂O」表示 2 個水分子，請問這 2 個水分子中，總共含有多少個「氫原子（H）」與多少個「氧原子（O）」？",
+        options: [
+          "(A) 2 個氫原子、2 個氧原子",
+          "(B) 4 個氫原子、1 個氧原子",
+          "(C) 4 個氫原子、2 個氧原子",
+          "(D) 2 個氫原子、1 個氧原子"
+        ],
+        answer: "C",
+        explanation: "係數 2 代表 2 個分子，每個 H₂O 含 2 個 H 和 1 個 O，所以共有 2 × 2 = 4 個氫原子、2 × 1 = 2 個氧原子。"
+      }
+    ];
+
+    const state = {
+      mode: "knowledge",
+      kFilter: "all",
+      openK: { K1: true },
+      qFilter: "all",
+      selectedQ: {},
+      openQ: {}
+    };
+
+    const tabKnowledge = document.getElementById("tabKnowledge");
+    const tabQuiz = document.getElementById("tabQuiz");
+    const knowledgeSection = document.getElementById("knowledgeSection");
+    const quizSection = document.getElementById("quizSection");
+
+    const knowledgeListEl = document.getElementById("knowledgeList");
+    const quizListEl = document.getElementById("quizList");
+    const statsTextEl = document.getElementById("statsText");
+
+    function switchMode(mode) {
+      state.mode = mode;
+      if (mode === "knowledge") {
+        tabKnowledge.classList.add("active");
+        tabQuiz.classList.remove("active");
+        knowledgeSection.classList.remove("hidden");
+        quizSection.classList.add("hidden");
+        renderKnowledge();
+      } else {
+        tabQuiz.classList.add("active");
+        tabKnowledge.classList.remove("active");
+        quizSection.classList.remove("hidden");
+        knowledgeSection.classList.add("hidden");
+        renderQuiz();
+      }
+    }
+
+    function renderKnowledge() {
+      const visible = knowledgeCards.filter(k => state.kFilter === "all" || k.category === state.kFilter);
+      knowledgeListEl.innerHTML = visible.map(k => {
+        const isOpen = !!state.openK[k.id];
+        return `
+          <article class="card">
+            <div class="card-top">
+              <span class="k-num">${k.id} 知識點</span>
+              <span class="badge teal">${k.tag}</span>
+            </div>
+            <h2 class="question">${k.title}</h2>
+            <p class="summary-hint">${k.hint}</p>
+            <div class="card-actions">
+              <button class="reveal-btn teal" data-ktoggle="${k.id}">
+                ${isOpen ? "收合重點與圖表" : "點開看重點與圖表"}
+              </button>
+            </div>
+            <div class="drawer teal ${isOpen ? "open" : ""}">
+              <ul>${k.points.map(pt => `<li>${pt}</li>`).join("")}</ul>
+              <div class="callout">${k.callout}</div>
+              <div class="chart-box">
+                <div class="chart-title">${k.chartTitle}</div>
+                ${k.svg}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updateQuizStats() {
+      const answeredIds = Object.keys(state.selectedQ);
+      const correctCount = answeredIds.filter(
+        id => state.selectedQ[id] === questions.find(q => q.id === Number(id)).answer
+      ).length;
+      statsTextEl.textContent = `已作答：${answeredIds.length} / ${questions.length}｜答對：${correctCount}`;
+    }
+
+    function renderQuiz() {
+      const visible = questions.filter(q => state.qFilter === "all" || q.category === state.qFilter);
+      quizListEl.innerHTML = visible.map(q => {
+        const picked = state.selectedQ[q.id];
+        const isOpen = !!state.openQ[q.id];
+
+        let feedbackHtml = "";
+        if (picked) {
+          if (picked === q.answer) {
+            feedbackHtml = `<span class="feedback ok">答對了！觀念超穩 🎉</span>`;
+          } else {
+            feedbackHtml = `<span class="feedback no">再想想看，正確答案是 (${q.answer})</span>`;
+          }
+        }
+
+        const optionsHtml = q.options.map(opt => {
+          const letter = opt.trim().charAt(1);
+          let cls = "option-btn";
+          if (picked) {
+            if (letter === q.answer) cls += " correct";
+            else if (letter === picked) cls += " wrong";
+          }
+          return `<button class="${cls}" data-qid="${q.id}" data-choice="${letter}">${opt}</button>`;
+        }).join("");
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <span class="q-num">第 ${q.id} 題</span>
+              <span class="badge">${q.tag}</span>
+            </div>
+            <p class="question">${q.q}</p>
+            <div class="options">${optionsHtml}</div>
+            <div class="card-actions">
+              <div>${feedbackHtml}</div>
+              <button class="reveal-btn" data-qtoggle="${q.id}">
+                ${isOpen ? "隱藏答案與詳解" : "看答案與詳解"}
+              </button>
+            </div>
+            <div class="drawer ${isOpen ? "open" : ""}">
+              <div class="ans-line">正確答案：(${q.answer})</div>
+              <div><strong>詳解：</strong>${q.explanation}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      updateQuizStats();
+    }
+
+    tabKnowledge.addEventListener("click", () => switchMode("knowledge"));
+    tabQuiz.addEventListener("click", () => switchMode("quiz"));
+
+    knowledgeListEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-ktoggle]");
+      if (!btn) return;
+      const kid = btn.dataset.ktoggle;
+      state.openK[kid] = !state.openK[kid];
+      renderKnowledge();
+    });
+
+    document.querySelectorAll("[data-kfilter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-kfilter]").forEach(b => b.classList.remove("active", "teal-filter"));
+        btn.classList.add("active", "teal-filter");
+        state.kFilter = btn.dataset.kfilter;
+        renderKnowledge();
+      });
+    });
+
+    document.getElementById("toggleAllKnowledgeBtn").addEventListener("click", () => {
+      knowledgeCards.forEach(k => { state.openK[k.id] = true; });
+      renderKnowledge();
+    });
+
+    document.getElementById("collapseAllKnowledgeBtn").addEventListener("click", () => {
+      state.openK = {};
+      renderKnowledge();
+    });
+
+    quizListEl.addEventListener("click", (e) => {
+      const optBtn = e.target.closest(".option-btn");
+      if (optBtn) {
+        const qid = Number(optBtn.dataset.qid);
+        state.selectedQ[qid] = optBtn.dataset.choice;
+        state.openQ[qid] = true;
+        renderQuiz();
+        return;
+      }
+
+      const revBtn = e.target.closest("[data-qtoggle]");
+      if (revBtn) {
+        const qid = Number(revBtn.dataset.qtoggle);
+        state.openQ[qid] = !state.openQ[qid];
+        renderQuiz();
+      }
+    });
+
+    document.querySelectorAll("[data-qfilter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-qfilter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.qFilter = btn.dataset.qfilter;
+        renderQuiz();
+      });
+    });
+
+    document.getElementById("toggleAllQuizBtn").addEventListener("click", () => {
+      const anyClosed = questions.some(q => !state.openQ[q.id]);
+      questions.forEach(q => { state.openQ[q.id] = anyClosed; });
+      document.getElementById("toggleAllQuizBtn").textContent = anyClosed ? "全部收合詳解" : "全部展開詳解";
+      renderQuiz();
+    });
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      state.selectedQ = {};
+      state.openQ = {};
+      document.getElementById("toggleAllQuizBtn").textContent = "全部展開詳解";
+      renderQuiz();
+    });
+
+    renderKnowledge();
+  </script>
+</body>
+</html>
